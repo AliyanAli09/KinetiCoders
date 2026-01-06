@@ -9,9 +9,7 @@ import {
 import {
   sendCustomerConfirmation,
   sendAdminNotification,
-  sendSecondPaymentConfirmation,
-  sendSecondPaymentFailed,
-} from '../services/emailService.js';
+} from '../services/emailServiceSMTP.js';
 import { body, validationResult } from 'express-validator';
 
 /**
@@ -198,8 +196,8 @@ export const confirmPayment = async (req, res) => {
             orderId: order.orderId,
             programName: order.programName,
             amount: order.amount,
-            industry: order.industry,
-            city: order.city,
+            websiteType: order.websiteType,
+            timeline: order.timeline,
             paymentPlan: order.paymentPlan,
           },
           {
@@ -342,8 +340,8 @@ const handlePaymentIntentSucceeded = async (paymentIntent) => {
                 orderId: order.orderId,
                 programName: order.programName,
                 amount: order.amount,
-                industry: order.industry,
-                city: order.city,
+                websiteType: order.websiteType,
+                timeline: order.timeline,
                 paymentPlan: order.paymentPlan,
               },
               {

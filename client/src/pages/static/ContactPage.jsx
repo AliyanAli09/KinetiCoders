@@ -13,11 +13,11 @@ const ContactPage = () => {
             Have questions? We'd love to hear from you!
           </p>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-blue-50 rounded-lg p-6">
+          <div className="grid md:grid-cols-1 gap-8 mb-12">
+            <div className="bg-gray-50 rounded-lg p-6">
               <div className="flex items-center mb-4">
                 <svg
-                  className="w-6 h-6 text-blue-600 mr-3"
+                  className="w-6 h-6 text-gray-900 mr-3"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -37,43 +37,10 @@ const ContactPage = () => {
                 For general inquiries and support:
               </p>
               <a
-                href="mailto:support@middlemanceo.com"
-                className="text-blue-600 hover:underline font-medium"
+                href="mailto:info@kineticoders.com"
+                className="text-gray-900 hover:underline font-medium"
               >
-                support@middlemanceo.com
-              </a>
-            </div>
-
-            <div className="bg-green-50 rounded-lg p-6">
-              <div className="flex items-center mb-4">
-                <svg
-                  className="w-6 h-6 text-green-600 mr-3"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                  />
-                </svg>
-                <h3 className="text-lg font-semibold text-gray-900">
-                  Community
-                </h3>
-              </div>
-              <p className="text-gray-700 mb-2">Join our Skool community:</p>
-              <a
-                href={
-                  import.meta.env.VITE_SKOOL_COMMUNITY_URL ||
-                  "https://www.skool.com"
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-green-600 hover:underline font-medium"
-              >
-                Join Community →
+                info@kineticoders.com
               </a>
             </div>
           </div>

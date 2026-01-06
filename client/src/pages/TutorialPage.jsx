@@ -244,7 +244,7 @@ const TutorialPage = () => {
               variant="primary"
               onClick={(e) => {
                 e.preventDefault();
-                window.location.href = "mailto:support@middlemanceo.com";
+                window.location.href = "mailto:info@kineticoders.com";
               }}
             >
               Contact Support

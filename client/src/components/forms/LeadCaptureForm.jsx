@@ -118,7 +118,7 @@ const LeadCaptureForm = () => {
         loading={isSubmitting}
         disabled={isSubmitting}
       >
-        GET THE FREE BLUEPRINT
+        BUILD MY WEBSITE
       </Button>
 
       <p className="text-xs text-gray-500 text-center mt-4">

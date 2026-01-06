@@ -2,16 +2,13 @@ import React, { useState, useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import Button from "@/components/common/Button";
 import { useNavigate } from "react-router-dom";
-import { INDUSTRIES, CITIES, PROGRAMS } from "@/constants";
+import { PROGRAMS } from "@/constants";
 
-/**
- * Blueprint Page (Page 2)
- * Shows Blueprint video and 4-step business selector
- */
+
 const BlueprintPage = () => {
   const navigate = useNavigate();
-  const [selectedIndustry, setSelectedIndustry] = useState("");
-  const [selectedCity, setSelectedCity] = useState("");
+  const [selectedWebsiteType, setSelectedWebsiteType] = useState("");
+  const [selectedTimeline, setSelectedTimeline] = useState("");
   const [selectedProgram, setSelectedProgram] = useState("");
   const [selectedPaymentOption, setSelectedPaymentOption] = useState("");
 
@@ -36,8 +33,8 @@ const BlueprintPage = () => {
 
   // Check if all selections are made
   const isFormComplete =
-    selectedIndustry &&
-    selectedCity &&
+    selectedWebsiteType &&
+    selectedTimeline &&
     selectedProgram &&
     selectedPaymentOption;
 
@@ -52,8 +49,8 @@ const BlueprintPage = () => {
 
     // Store selections in sessionStorage
     const orderData = {
-      industry: selectedIndustry,
-      city: selectedCity,
+      websiteType: selectedWebsiteType,
+      timeline: selectedTimeline,
       program: selectedProgram,
       programName: programData.name,
       paymentOption: selectedPaymentOption,
@@ -62,6 +59,7 @@ const BlueprintPage = () => {
     sessionStorage.setItem("orderData", JSON.stringify(orderData));
 
     // Navigate to checkout page
+    // Use "/checkout" for real Stripe payment or "/test-checkout" for testing
     navigate("/checkout");
   };
 
@@ -72,104 +70,72 @@ const BlueprintPage = () => {
     <Layout>
       <div className="py-8 md:py-12 bg-gray-50 min-h-screen">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Blueprint Video Section */}
-          <div className="mb-12">
-            <div className="text-center mb-6">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                Watch the{" "}
-                <span className="text-blue-600">Middleman Blueprint</span>
-              </h1>
-              <p className="text-lg text-gray-600">
-                Then launch your own Middleman business today
-              </p>
-            </div>
-
-            {/* Video Player */}
-            <div className="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-8">
-              <div className="aspect-video rounded-lg overflow-hidden">
-                {/* YouTube Video Embed - Replace VIDEO_ID with your actual video ID */}
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src="https://www.youtube.com/embed/YlWQQW30JlI?rel=0&modestbranding=1"
-                  title="Middleman Blueprint Video"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-
-          {/* Drive-Thru Selector Section */}
+          {/* Package Selection Form */}
           <div className="bg-white rounded-2xl shadow-xl p-6 md:p-10">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 text-center">
-              Launch Your Business in 4 Simple Steps
+              Choose Your Website Package
             </h2>
             <p className="text-gray-600 text-center mb-8">
               Select your preferences below to get started
             </p>
 
             <div className="space-y-6">
-              {/* Step 1: Choose Industry */}
+              {/* Step 1: What Type of Website */}
               <div>
                 <label className="block text-lg font-semibold text-gray-900 mb-3">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm mr-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 text-white text-sm mr-3">
                     1
                   </span>
-                  Choose Industry
+                  What Type of Website Are You Looking to Build?
                 </label>
                 <select
-                  value={selectedIndustry}
-                  onChange={(e) => setSelectedIndustry(e.target.value)}
+                  value={selectedWebsiteType}
+                  onChange={(e) => setSelectedWebsiteType(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 bg-white"
                 >
-                  <option value="">Select an industry...</option>
-                  {INDUSTRIES.map((industry) => (
-                    <option key={industry.value} value={industry.value}>
-                      {industry.label}
-                    </option>
-                  ))}
+                  <option value="">Select website type...</option>
+                  <option value="business">Business Website</option>
+                  <option value="personal">Personal / Brand Website</option>
+                  <option value="service">Service / Booking Website</option>
+                  <option value="ecommerce">Online Store (E-commerce)</option>
+                  <option value="landing">Landing Page / Funnel</option>
+                  <option value="portfolio">Portfolio Website</option>
+                  <option value="blog">Blog / Content Website</option>
+                  <option value="notsure">Not Sure — Recommend for Me</option>
                 </select>
               </div>
 
-              {/* Step 2: Choose City */}
+              {/* Step 2: How Quickly Do You Want It Built */}
               <div>
                 <label className="block text-lg font-semibold text-gray-900 mb-3">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm mr-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 text-white text-sm mr-3">
                     2
                   </span>
-                  Choose City
+                  How Quickly Do You Want It Built?
                 </label>
                 <select
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg..."
+                  value={selectedTimeline}
+                  onChange={(e) => setSelectedTimeline(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 bg-white"
                 >
-                  <option value="">Select a city...</option>
-                  {CITIES.map((city) => (
-                    <option key={city.value} value={city.value}>
-                      {city.label}
-                    </option>
-                  ))}
-                  {/* ✅ OTHER OPTION ADDED AT THE BOTTOM */}
-                  <option value="Other" style={{ fontStyle: "italic" }}>
-                    Other
-                  </option>
+                  <option value="">Select timeline...</option>
+                  <option value="asap">ASAP (Priority Build)</option>
+                  <option value="7days">7 Days</option>
+                  <option value="14days">14 Days</option>
+                  <option value="norush">No Rush</option>
                 </select>
               </div>
 
               {/* Step 3: Choose Program */}
               <div>
                 <label className="block text-lg font-semibold text-gray-900 mb-3">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm mr-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 text-white text-sm mr-3">
                     3
                   </span>
-                  Choose Program
+                  Choose Your Package
                 </label>
 
-                <div className="grid md:grid-cols-3 gap-4">
+                <div className="grid md:grid-cols-3 gap-6">
                   {PROGRAMS.map((program) => (
                     <div
                       key={program.id}
@@ -177,10 +143,10 @@ const BlueprintPage = () => {
                         setSelectedProgram(program.id);
                         setSelectedPaymentOption(""); // Reset payment option when program changes
                       }}
-                      className={`relative p-5 border-2 rounded-xl cursor-pointer transition-all ${
+                      className={`relative p-6 border-2 rounded-xl cursor-pointer transition-all ${
                         selectedProgram === program.id
-                          ? "border-blue-600 bg-blue-50"
-                          : "border-gray-300 hover:border-blue-400"
+                          ? "border-gray-900 bg-gray-50"
+                          : "border-gray-300 hover:border-gray-500"
                       }`}
                     >
                       {program.popular && (
@@ -194,15 +160,15 @@ const BlueprintPage = () => {
                       <h3 className="text-xl font-bold text-gray-900 mb-2">
                         {program.name}
                       </h3>
-                      <p className="text-3xl font-bold text-blue-600 mb-2">
+                      <p className="text-3xl font-bold text-gray-900 mb-2">
                         {program.priceDisplay}
                       </p>
-                      <p className="text-sm text-gray-600 mb-3">
+                      <p className="text-sm text-gray-600 mb-4 pb-4 border-b border-gray-200">
                         {program.description}
                       </p>
 
-                      <ul className="space-y-2">
-                        {program.features.slice(0, 3).map((feature, index) => (
+                      <ul className="space-y-2 mt-4">
+                        {program.features.map((feature, index) => (
                           <li
                             key={index}
                             className="text-sm text-gray-700 flex items-start"
@@ -274,10 +240,10 @@ const BlueprintPage = () => {
               {/* Step 4: Launch Button */}
               <div>
                 <label className="block text-lg font-semibold text-gray-900 mb-3">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm mr-3">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 text-white text-sm mr-3">
                     4
                   </span>
-                  Ready to Launch?
+                  Ready to Get Started?
                 </label>
 
                 <Button
@@ -287,7 +253,7 @@ const BlueprintPage = () => {
                   disabled={!isFormComplete}
                   onClick={handleLaunchBusiness}
                 >
-                  LAUNCH MY BUSINESS
+                  PROCEED TO CHECKOUT
                 </Button>
 
                 {!isFormComplete && (

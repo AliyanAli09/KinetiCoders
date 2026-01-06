@@ -26,12 +26,12 @@ const orderSchema = new mongoose.Schema({
     required: true,
   },
   
-  // Business Selections
-  industry: {
+  // Website Selections
+  websiteType: {
     type: String,
     required: true,
   },
-  city: {
+  timeline: {
     type: String,
     required: true,
   },
@@ -157,7 +157,16 @@ const orderSchema = new mongoose.Schema({
   skoolInviteDate: {
     type: Date,
   },
-  
+
+  // Intake Form
+  intakeFormSubmitted: {
+    type: Boolean,
+    default: false,
+  },
+  intakeFormSubmittedAt: {
+    type: Date,
+  },
+
   // Metadata
   notes: {
     type: String,

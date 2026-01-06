@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import StripePaymentForm from "@/components/forms/StripePaymentForm";
 import Spinner from "@/components/common/Spinner";
 import { useNavigate } from "react-router-dom";
-import { INDUSTRIES, CITIES, PROGRAMS } from "@/constants";
+import { PROGRAMS } from "@/constants";
 import toast from "react-hot-toast";
 
 // Initialize Stripe
@@ -61,16 +61,6 @@ const CheckoutPage = () => {
   }
 
   // Get full details
-  const industryLabel =
-    INDUSTRIES.find((i) => i.value === orderData.industry)?.label || "";
-  // const cityLabel = CITIES.find((c) => c.value === orderData.city)?.label || "";
-  const getCityLabel = () => {
-    if (orderData.city === "Other") {
-      return "Other";
-    }
-    return CITIES.find((c) => c.value === orderData.city)?.label || orderData.city;
-  };
-  const cityLabel = getCityLabel();
   const programData = PROGRAMS.find((p) => p.id === orderData.program);
 
   const appearance = {
@@ -121,22 +111,25 @@ const CheckoutPage = () => {
                 </div>
               </div>
 
-              {/* Business Details */}
+              {/* Website Details */}
               <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4">
-                  Business Details
+                  Website Details
                 </h2>
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Industry:</span>
-                    <span className="font-semibold text-gray-900">
-                      {industryLabel}
+                    <span className="text-gray-600">Website Type:</span>
+                    <span className="font-semibold text-gray-900 capitalize">
+                      {orderData.websiteType?.replace(/([A-Z])/g, ' $1').trim() || 'N/A'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">City:</span>
+                    <span className="text-gray-600">Timeline:</span>
                     <span className="font-semibold text-gray-900">
-                      {cityLabel}
+                      {orderData.timeline === 'asap' ? 'ASAP (Priority Build)' :
+                       orderData.timeline === '7days' ? '7 Days' :
+                       orderData.timeline === '14days' ? '14 Days' :
+                       orderData.timeline === 'norush' ? 'No Rush' : 'N/A'}
                     </span>
                   </div>
                 </div>

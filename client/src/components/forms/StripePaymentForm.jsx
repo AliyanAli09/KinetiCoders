@@ -100,14 +100,17 @@ const StripePaymentForm = ({ orderData, leadData, amount }) => {
         
         await confirmPayment(paymentIntent.id);
 
-        // Store order ID for congratulations page
+        // Store order ID for intake form page
         sessionStorage.setItem('orderId', createdOrderId);
 
-        toast.success('Payment successful!', { id: 'payment-process' });
+        // Clear any previous intake form submission flag
+        sessionStorage.removeItem('intakeFormSubmitted');
 
-        // Navigate to congratulations page
+        toast.success('Payment successful! Please complete the intake form.', { id: 'payment-process' });
+
+        // Navigate to intake form page
         setTimeout(() => {
-          navigate('/congratulations');
+          navigate('/intake');
         }, 1000);
       }
     } catch (error) {

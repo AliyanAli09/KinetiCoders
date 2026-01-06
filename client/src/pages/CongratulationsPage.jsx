@@ -32,13 +32,9 @@ const CongratulationsPage = () => {
     ? PROGRAMS.find((p) => p.id === orderData.program)
     : null;
 
-  const handleGoToTutorial = () => {
-    window.location.href = "/tutorial"; // replace with actual URL
-  };
-
   return (
     <Layout>
-      <div className="py-4 md:py-12 bg-gradient-to-br from-blue-50 via-white to-green-50 min-h-screen relative overflow-hidden">
+      <div className="py-4 md:py-12 bg-gradient-to-br from-gray-900 via-gray-800 to-black min-h-screen relative overflow-hidden">
         {/* Confetti Animation */}
         {showConfetti && (
           <div className="absolute inset-0 pointer-events-none">
@@ -56,11 +52,11 @@ const CongratulationsPage = () => {
                   className="w-3 h-3 rounded-full"
                   style={{
                     backgroundColor: [
-                      "#3B82F6",
-                      "#10B981",
-                      "#F59E0B",
-                      "#EF4444",
-                      "#8B5CF6",
+                      "#FFFFFF",
+                      "#D1D5DB",
+                      "#9CA3AF",
+                      "#6B7280",
+                      "#E5E7EB",
                     ][Math.floor(Math.random() * 5)],
                   }}
                 />
@@ -86,11 +82,11 @@ const CongratulationsPage = () => {
               </svg>
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              🎉 Congratulations!
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              🎉 Congratulations, {leadData?.name?.split(" ")[0]}!
             </h1>
-            <h2 className="text-2xl md:text-3xl font-semibold text-blue-600 mb-6">
-              You're Officially a Middleman
+            <h2 className="text-2xl md:text-3xl font-semibold text-gray-200 mb-6">
+              Your Website Package is Confirmed!
             </h2>
           </div>
 
@@ -143,29 +139,38 @@ const CongratulationsPage = () => {
               <div className="space-y-4">
                 {[
                   {
-                    title: `✓ Confirmation email sent to ${leadData?.email}`,
+                    title: `✓ Confirmation email sent to ${leadData?.email || 'your email'}`,
                     desc: "Check your inbox for your order details and receipt",
                     icon: (
                       <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884zM18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                     ),
                   },
                   {
-                    title: "✓ Access to 2-hour tutorial video",
-                    desc: "Learn the complete Middleman business model step by step",
+                    title: "✓ Our team will contact you within 24 hours",
+                    desc: "We'll reach out to discuss your requirements and preferences",
+                    icon: (
+                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                    ),
                   },
                   {
-                    title: "✓ Download your Middleman Blueprint guide",
-                    desc: "Complete workbook with templates and resources",
+                    title: "✓ Gather your content and materials",
+                    desc: "Start preparing logos, text, images, and any specific requirements for your website",
+                    icon: (
+                      <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
+                    ),
                   },
                   {
-                    title: "✓ Invitation to Skool Community (arriving soon)",
-                    desc: "Connect with other Middleman entrepreneurs",
+                    title: `✓ Your website will be delivered on schedule!`,
+                    desc: programData?.features?.find(f => f.includes('Delivery')) || 'Professional website delivered as promised',
+                    icon: (
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                    ),
                   },
                 ].map((step, index) => (
                   <div key={index} className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <div className="shrink-0 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
                       <svg
-                        className="w-5 h-5 text-blue-600"
+                        className="w-5 h-5 text-gray-900"
                         fill="currentColor"
                         viewBox="0 0 20 20"
                       >
@@ -189,50 +194,43 @@ const CongratulationsPage = () => {
               </div>
             </div>
 
-            {/* CTA Button */}
-            <div className="bg-gradient-to-r from-blue-50 to-green-50 rounded-xl p-6 text-center">
+            {/* Success Message */}
+            <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-6 text-center border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Ready to Get Started?
+                Thank You for Choosing KinetiCoders!
               </h3>
-              <p className="text-gray-600 mb-4">
-                Watch the tutorial to learn how to launch your business
+              <p className="text-gray-700 mb-2">
+                We're excited to build your professional website
               </p>
-              <Button variant="primary" size="lg" onClick={handleGoToTutorial}>
-                GO TO TUTORIAL
-              </Button>
+              <p className="text-sm text-gray-600">
+                Check your email for confirmation and next steps
+              </p>
             </div>
           </div>
 
-          {/* Support Section */}
           {/* Support Section */}
           <div className="bg-white rounded-xl shadow-lg p-6 text-center">
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
               Need Help?
             </h3>
             <p className="text-gray-600 mb-4">
-              Our support team is here to assist you
+              Our team is here to assist you with your website project
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="mailto:support@middlemanceo.com"
-                className="text-blue-600 hover:text-blue-700 font-medium text-sm"
+                href="mailto:info@kineticoders.com"
+                className="text-gray-900 hover:text-gray-700 font-medium text-sm"
               >
-                support@middlemanceo.com
+                info@kineticoders.com
               </a>
               <span className="text-gray-400">|</span>
               <a
                 href="/faq"
-                className="text-blue-600 hover:text-blue-700 font-medium text-sm"
+                className="text-gray-900 hover:text-gray-700 font-medium text-sm"
               >
                 Visit FAQ
               </a>
             </div>
-          </div>
-          {/* Social Proof */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-500">
-              Join 1,000+ entrepreneurs building successful Middleman businesses
-            </p>
           </div>
         </div>
       </div>

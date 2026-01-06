@@ -19,17 +19,18 @@ const TermsPage = () => {
               1. Acceptance of Terms
             </h2>
             <p className="text-gray-700 mb-4">
-              By accessing and using MiddlemanCEO.com, you accept and agree to
+              By accessing and using KinetiCoders.com, you accept and agree to
               be bound by the terms and provision of this agreement.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
-              2. Use License
+              2. Services Provided
             </h2>
             <p className="text-gray-700 mb-4">
-              Permission is granted to temporarily download one copy of the
-              materials (information or software) on MiddlemanCEO.com for
-              personal, non-commercial transitory viewing only.
+              KinetiCoders provides professional website design and development services.
+              We offer three package tiers: Basic, Pro, and Elite. Each package includes
+              specific deliverables, revision rounds, and delivery timelines as outlined
+              in the package description at the time of purchase.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
@@ -38,27 +39,78 @@ const TermsPage = () => {
             <p className="text-gray-700 mb-4">
               All payments are processed securely through Stripe. By making a
               purchase, you agree to provide current, complete, and accurate
-              purchase and account information.
+              purchase and account information. Payment is required in full before
+              work begins on your project.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
-              4. Refund Policy
+              4. Project Timeline
             </h2>
             <p className="text-gray-700 mb-4">
-              Due to the digital nature of our products, all sales are final.
-              Please contact support if you have any issues.
+              Delivery timelines are estimates and may vary based on project complexity
+              and client responsiveness. Basic packages: 10-14 days, Pro packages: 7-10 days,
+              Elite packages: 5-7 days. Timeline begins after all required content and
+              assets are received from the client.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
-              5. Contact Information
+              5. Revisions
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Each package includes a specific number of revision rounds as stated in
+              the package details. Additional revisions beyond the included amount may
+              incur extra charges. Revisions must be requested within 30 days of initial
+              delivery.
+            </p>
+
+            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
+              6. Refund Policy
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Due to the custom nature of our services and the work involved, all sales
+              are final once development begins. However, we are committed to your
+              satisfaction and will work with you through the included revision rounds
+              to ensure the final product meets your expectations.
+            </p>
+
+            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
+              7. Intellectual Property
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Upon full payment, you receive full ownership and rights to the completed
+              website. KinetiCoders retains the right to showcase your website in our
+              portfolio unless otherwise requested.
+            </p>
+
+            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
+              8. Client Responsibilities
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Clients are responsible for providing all necessary content, images, logos,
+              and other materials in a timely manner. Delays in providing materials may
+              affect the project timeline. Clients are also responsible for domain
+              registration and hosting costs (we provide setup assistance).
+            </p>
+
+            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
+              9. Support and Maintenance
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Elite package customers receive 30 days of post-launch support for bug fixes
+              and minor adjustments. Ongoing maintenance and updates beyond this period
+              are available as separate services. Please contact us for maintenance plans.
+            </p>
+
+            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
+              10. Contact Information
             </h2>
             <p className="text-gray-700 mb-4">
               If you have any questions about these Terms, please contact us at{" "}
               <a
-                href="mailto:support@middlemanceo.com"
-                className="text-blue-600 hover:underline"
+                href="mailto:info@kineticoders.com"
+                className="text-gray-900 hover:underline"
               >
-                support@middlemanceo.com
+                info@kineticoders.com
               </a>
             </p>
           </div>

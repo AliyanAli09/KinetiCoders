@@ -18,8 +18,8 @@ const generateOrderId = () => {
 // Validation rules
 export const validateOrder = [
   body('leadId').notEmpty().withMessage('Lead ID is required'),
-  body('industry').notEmpty().withMessage('Industry is required'),
-  body('city').notEmpty().withMessage('City is required'),
+  body('websiteType').notEmpty().withMessage('Website type is required'),
+  body('timeline').notEmpty().withMessage('Timeline is required'),
   body('program')
     .notEmpty().withMessage('Program is required')
     .isIn(['basic', 'pro', 'elite']).withMessage('Invalid program'),
@@ -47,8 +47,8 @@ export const createOrder = async (req, res) => {
 
     const {
       leadId,
-      industry,
-      city,
+      websiteType,
+      timeline,
       program,
       programName,
       paymentPlan,
@@ -75,8 +75,8 @@ export const createOrder = async (req, res) => {
       customerName: lead.name,
       customerEmail: lead.email,
       customerPhone: lead.phone,
-      industry,
-      city,
+      websiteType,
+      timeline,
       program,
       programName,
       paymentPlan,

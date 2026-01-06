@@ -1,6 +1,6 @@
 import Lead from '../models/Lead.js';
 import { body, validationResult } from 'express-validator';
-import { sendLeadCaptureNotification } from '../services/emailService.js';
+import { sendLeadNotification } from '../services/emailServiceSMTP.js';
 
 /**
  * Lead Controller
@@ -74,11 +74,11 @@ export const createLead = async (req, res) => {
       // 🎯 SEND IMMEDIATE EMAIL NOTIFICATION TO ADMIN
       // This happens BEFORE the user selects a package
       try {
-        await sendLeadCaptureNotification({
+        await sendLeadNotification({
           name: lead.name,
           email: lead.email,
           phone: lead.phone,
-          leadId: lead._id,
+          source: 'organic',
         });
         console.log(`📧 Lead capture notification sent to admin for ${email}`);
       } catch (emailError) {

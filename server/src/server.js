@@ -12,6 +12,8 @@ import morgan from 'morgan';
 import leadRoutes from './routes/leads.js';
 import orderRoutes from './routes/orders.js';
 import paymentRoutes from './routes/payments.js';
+import intakeRoutes from './routes/intakeRoutes.js';
+import testRoutes from './routes/testRoutes.js';
 import startPaymentCronJob from './jobs/paymentJob.js';
 
 // Initialize express app
@@ -50,6 +52,8 @@ app.use('/api/', limiter);
 app.use('/api/leads', leadRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/intake', intakeRoutes);
+app.use('/api/test', testRoutes); // Test routes for development
 
 // Health check route
 app.get('/api/health', (req, res) => {

@@ -31,38 +31,38 @@ export const sendCustomerConfirmation = async (orderData, leadData) => {
     to: email,
     from: {
       email: process.env.EMAIL_FROM,
-      name: "MiddlemanCEO Team",
+      name: "KinetiCoders Team",
     },
     replyTo: process.env.ADMIN_EMAIL,
-    subject: `Welcome to MiddlemanCEO! 🎉 Order #${orderId}`,
+    subject: `Welcome to KinetiCoders! 🎉 Order #${orderId}`,
     text: `
 Congratulations, ${name}!
 
-You're Officially a Middleman
+Your Website Package is Confirmed!
 
-Thank you for your purchase! Your order has been confirmed and you're ready to start building your Middleman business.
+Thank you for your purchase! Your order has been confirmed and you're ready to get your professional website built.
 
 ORDER DETAILS
 -------------
 Order Number: #${orderId}
-Program: ${programName}
+Package: ${programName}
 Amount Paid: $${amount}
 ${paymentPlan === "split" ? `\nNext Payment: $${amount}\nDue Date: ${formattedSecondPaymentDate}\n(Will be automatically charged to your saved payment method)` : ""}
 
 WHAT'S NEXT?
 ------------
-✓ Access your 2-hour tutorial video
-✓ Download the Middleman Blueprint guide
-✓ Start building your business!
+✓ Our team will contact you within 24 hours
+✓ We'll gather your requirements and preferences
+✓ Your website will be delivered as scheduled!
 
-Click here to access your materials: ${process.env.FRONTEND_URL}/tutorial
+Click here to access your dashboard: ${process.env.FRONTEND_URL}/tutorial
 
 ${paymentPlan === "split" ? `\nIMPORTANT: Your payment method has been saved securely. The second payment of $${amount} will be automatically charged on ${formattedSecondPaymentDate}.\n` : ""}
 
 Need help?
-Contact us at support@middlemanceo.com
+Contact us at info@kineticoders.com
 
-© ${new Date().getFullYear()} MiddlemanCEO. All rights reserved.
+© ${new Date().getFullYear()} KinetiCoders. All rights reserved.
 
 Privacy Policy: ${process.env.FRONTEND_URL}/privacy
 Terms of Service: ${process.env.FRONTEND_URL}/terms
@@ -91,12 +91,12 @@ Terms of Service: ${process.env.FRONTEND_URL}/terms
         <div class="container">
           <div class="header">
             <h1>🎉 Congratulations, ${name}!</h1>
-            <p style="font-size: 18px; margin-top: 10px;">You're Officially a Middleman</p>
+            <p style="font-size: 18px; margin-top: 10px;">Your Website Package is Confirmed!</p>
           </div>
-          
+
           <div class="content">
             <h2>Order Confirmation</h2>
-            <p>Thank you for your purchase! Your order has been confirmed and you're ready to start building your Middleman business.</p>
+            <p>Thank you for your purchase! Your order has been confirmed and you're ready to get your professional website built.</p>
             
             <div class="order-details">
               <h3>Order Details</h3>
@@ -143,25 +143,25 @@ Terms of Service: ${process.env.FRONTEND_URL}/terms
             
             <h3>What's Next?</h3>
             <ul style="line-height: 2;">
-              <li><span class="checkmark">✓</span> Access your 2-hour tutorial video</li>
-              <li><span class="checkmark">✓</span> Download the Middleman Blueprint guide</li>
-              <li><span class="checkmark">✓</span> Start building your business!</li>
+              <li><span class="checkmark">✓</span> Our team will contact you within 24 hours</li>
+              <li><span class="checkmark">✓</span> We'll gather your requirements and preferences</li>
+              <li><span class="checkmark">✓</span> Your website will be delivered as scheduled!</li>
             </ul>
-            
+
             <div style="text-align: center;">
               <a href="${process.env.FRONTEND_URL}/tutorial" class="button">
-                GO TO TUTORIAL
+                ACCESS YOUR DASHBOARD
               </a>
             </div>
-            
+
             <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <strong>Need help?</strong><br>
-              Contact us at <a href="mailto:support@middlemanceo.com">support@middlemanceo.com</a>
+              Contact us at <a href="mailto:info@kineticoders.com">info@kineticoders.com</a>
             </p>
           </div>
-          
+
           <div class="footer">
-            <p>&copy; ${new Date().getFullYear()} MiddlemanCEO. All rights reserved.</p>
+            <p>&copy; ${new Date().getFullYear()} KinetiCoders. All rights reserved.</p>
             <p>
               <a href="${process.env.FRONTEND_URL}/privacy" style="color: #2563eb; text-decoration: none;">Privacy Policy</a> | 
               <a href="${process.env.FRONTEND_URL}/terms" style="color: #2563eb; text-decoration: none;">Terms of Service</a>
@@ -228,7 +228,7 @@ export const sendAdminNotification = async (orderData, leadData) => {
     to: process.env.ADMIN_EMAIL,
     from: {
       email: process.env.EMAIL_FROM,
-      name: "MiddlemanCEO System",
+      name: "KinetiCoders System",
     },
     replyTo: email,
     subject: `New Order: ${programName} - ${name}`,
@@ -260,7 +260,7 @@ ACTION ITEMS
 - Review customer details
 ${paymentPlan === 'split' ? '- Monitor second payment in 30 days' : ''}
 
-This is an automated notification from MiddlemanCEO.com
+This is an automated notification from KinetiCoders.com
     `,
     html: `
       <!DOCTYPE html>
@@ -315,7 +315,7 @@ This is an automated notification from MiddlemanCEO.com
             </ul>
             
             <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 14px;">
-              This is an automated notification from MiddlemanCEO.com
+              This is an automated notification from KinetiCoders.com
             </p>
           </div>
         </div>
@@ -381,7 +381,7 @@ export const sendLeadCaptureNotification = async (leadData) => {
     to: process.env.ADMIN_EMAIL || "SUPPORT@MIDDLEMANCEO.COM",
     from: {
       email: process.env.EMAIL_FROM || "SUPPORT@MIDDLEMANCEO.COM",
-      name: 'MiddlemanCEO System',
+      name: 'KinetiCoders System',
     },
     replyTo: email,
     subject: `🎯 New Lead: ${name}`,
@@ -411,7 +411,7 @@ NEXT STEPS
 - Add to email marketing list
 - Track their journey through the funnel
 
-This is an automated notification from MiddlemanCEO.com
+This is an automated notification from KinetiCoders.com
     `,
     html: `
       <!DOCTYPE html>
@@ -473,7 +473,7 @@ This is an automated notification from MiddlemanCEO.com
             </div>
 
             <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 14px;">
-              This is an automated notification from MiddlemanCEO.com
+              This is an automated notification from KinetiCoders.com
             </p>
           </div>
         </div>
@@ -542,7 +542,7 @@ export const sendSecondPaymentConfirmation = async (orderData, leadData) => {
     to: email,
     from: {
       email: process.env.EMAIL_FROM,
-      name: 'MiddlemanCEO Team',
+      name: 'KinetiCoders Team',
     },
     replyTo: process.env.ADMIN_EMAIL,
     subject: `Second Payment Received - Order #${orderId} ✅`,
@@ -563,7 +563,7 @@ Your ${programName} is now fully paid and you have complete access to all materi
 Continue your learning at: ${process.env.FRONTEND_URL}/tutorial
 
 Thank you for your business!
-MiddlemanCEO Team
+KinetiCoders Team
 
 Questions? Contact us at support@middlemanceo.com
     `,
@@ -614,7 +614,7 @@ Questions? Contact us at support@middlemanceo.com
             
             <p style="margin-top: 30px;">
               Thank you for your business!<br>
-              <strong>MiddlemanCEO Team</strong>
+              <strong>KinetiCoders Team</strong>
             </p>
             
             <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">
@@ -649,7 +649,7 @@ export const sendSecondPaymentFailed = async (orderData, leadData) => {
     to: email,
     from: {
       email: process.env.EMAIL_FROM,
-      name: 'MiddlemanCEO Team',
+      name: 'KinetiCoders Team',
     },
     replyTo: process.env.ADMIN_EMAIL,
     subject: `Payment Failed - Action Required - Order #${orderId} ⚠️`,
@@ -672,7 +672,7 @@ Please contact us immediately at support@middlemanceo.com to update your payment
 We'll be happy to help you complete your payment and ensure continued access to your materials.
 
 Thank you,
-MiddlemanCEO Team
+KinetiCoders Team
     `,
     html: `
       <!DOCTYPE html>
@@ -722,7 +722,7 @@ MiddlemanCEO Team
             
             <p style="margin-top: 30px;">
               We're here to help you resolve this quickly.<br>
-              <strong>MiddlemanCEO Team</strong>
+              <strong>KinetiCoders Team</strong>
             </p>
           </div>
         </div>

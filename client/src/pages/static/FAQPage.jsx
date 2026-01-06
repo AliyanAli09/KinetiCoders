@@ -6,44 +6,44 @@ const FAQPage = () => {
 
   const faqs = [
     {
-      question: "What is the Middleman business model?",
+      question: "What services does KinetiCoders offer?",
       answer:
-        "The Middleman model involves connecting service providers with customers. You act as the intermediary, managing bookings and communications while service providers do the actual work.",
+        "KinetiCoders specializes in professional website design and development. We offer three packages: Basic ($497) for simple 1-3 page websites, Pro ($1,497) for semi-custom sites with advanced features, and Elite ($2,498) for fully custom websites with premium support.",
     },
     {
-      question: "How quickly can I start making money?",
+      question: "How long does it take to build my website?",
       answer:
-        "With the right setup and marketing, you can start getting your first customers within 2-4 weeks. Results vary based on your effort and local market conditions.",
+        "Delivery times vary by package: Basic packages are delivered in 10-14 days, Pro packages in 7-10 days, and Elite packages in 5-7 days with prioritized service.",
     },
     {
-      question: "Do I need any special skills or experience?",
+      question: "Do I need technical knowledge to work with you?",
       answer:
-        "No special skills required! Our program teaches you everything you need to know, from setting up your business to finding customers and managing operations.",
+        "No technical knowledge required! We handle all the technical aspects of building your website. You simply provide your content, preferences, and feedback during the revision process.",
     },
     {
-      question: "What's included in each plan?",
+      question: "What's included in each package?",
       answer:
-        "The Basic plan includes training materials and workbooks. The Pro plan adds website setup and automation. The Elite plan includes everything plus mentorship and licensing rights.",
+        "The Basic package includes 1-3 pages with template design. The Pro package includes up to 7 pages with semi-custom design and booking forms. The Elite package includes up to 12 pages with fully custom design, payment integration, SEO, and 30-day post-launch support.",
     },
     {
       question: "Is there a refund policy?",
       answer:
-        "Due to the digital nature of our products and immediate access to materials, all sales are final. However, we're committed to your success and provide ongoing support.",
+        "Due to the custom nature of our services and the work involved, all sales are final once we begin development. However, we're committed to your satisfaction and include multiple rounds of revisions in each package.",
     },
     {
-      question: "How does the split payment option work?",
+      question: "Do you provide hosting and domain setup?",
       answer:
-        "For Pro and Elite plans, you can split your payment into 2 monthly installments. The first payment is due at checkout, and the second payment is automatically charged 30 days later.",
+        "Yes! All packages include domain and hosting connection assistance. We'll help you get set up with a reliable hosting provider and connect your custom domain.",
     },
     {
-      question: "Will I get access to the Skool community?",
+      question: "Can I update my website after it's built?",
       answer:
-        "Yes! All purchasers receive an invitation to our exclusive Skool community where you can network with other Middleman entrepreneurs and get ongoing support.",
+        "Yes! We can provide training on how to make basic content updates, or you can hire us for ongoing maintenance. Elite package customers receive 30 days of post-launch support for any issues or updates.",
     },
     {
-      question: "How long do I have access to the materials?",
+      question: "What if I need more pages or features later?",
       answer:
-        "You have lifetime access to all training materials, videos, and resources included in your plan.",
+        "You can always upgrade or add additional features after your initial website is complete. Contact us at info@kineticoders.com to discuss your needs.",
     },
   ];
 
@@ -98,7 +98,7 @@ const FAQPage = () => {
             ))}
           </div>
 
-          <div className="mt-12 bg-blue-50 rounded-lg p-8 text-center">
+          <div className="mt-12 bg-gray-50 rounded-lg p-8 text-center">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">
               Still have questions?
             </h2>
@@ -106,8 +106,8 @@ const FAQPage = () => {
               We're here to help! Reach out to our support team.
             </p>
             <a
-              href="mailto:support@middlemanceo.com"
-              className="inline-block bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+              href="mailto:info@kineticoders.com"
+              className="inline-block bg-gray-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors"
             >
               Contact Support
             </a>

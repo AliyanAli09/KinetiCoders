@@ -4,6 +4,8 @@ import { Toaster } from 'react-hot-toast';
 import LandingPage from './pages/LandingPage';
 import BlueprintPage from './pages/BlueprintPage';
 import CheckoutPage from './pages/CheckoutPage';
+import TestCheckoutPage from './pages/TestCheckoutPage';
+import IntakeFormPage from './pages/IntakeFormPage';
 import CongratulationsPage from './pages/CongratulationsPage';
 import TermsPage from './pages/static/TermsPage';
 import PrivacyPage from './pages/static/PrivacyPage';
@@ -46,6 +48,8 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/blueprint" element={<BlueprintPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/test-checkout" element={<TestCheckoutPage />} />
+        <Route path="/intake" element={<IntakeFormPage />} />
         <Route path="/congratulations" element={<CongratulationsPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

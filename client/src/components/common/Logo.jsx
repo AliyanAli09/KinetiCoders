@@ -3,7 +3,7 @@ import { cn } from '@/utils/cn';
 
 /**
  * Logo Component
- * Displays the MiddlemanCEO logo
+ * Displays the KinetiCoders logo
  */
 const Logo = ({ size = 'md', className }) => {
   const sizes = {
@@ -14,10 +14,10 @@ const Logo = ({ size = 'md', className }) => {
   };
 
   return (
-    <div className={cn('font-bold text-blue-600', sizes[size], className)}>
+    <div className={cn('font-bold text-gray-900', sizes[size], className)}>
       <span className="inline-flex items-center gap-2">
-        <span className="bg-blue-600 text-white px-2 py-1 rounded font-bold">M</span>
-        <span>MiddlemanCEO</span>
+        <span className="bg-gradient-to-r from-black via-gray-800 to-gray-600 text-white px-2 py-1 rounded font-bold">K</span>
+        <span>KinetiCoders</span>
       </span>
     </div>
   );
